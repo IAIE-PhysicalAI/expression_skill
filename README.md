@@ -12,6 +12,10 @@
 
 [写作入口](skills/chinese-expression/SKILL.md) · [验收入口](skills/chinese-expression-review/SKILL.md) · [灰度测试与反馈指南](GRAY_TEST.md) · [v2.0.0 正式包](https://github.com/IAIE-PhysicalAI/expression_skill/releases/tag/v2.0.0) · [反馈问题](https://github.com/IAIE-PhysicalAI/expression_skill/issues)
 
+## ljy 修订版的用法与改进
+
+[使用指南与改进记录（修改者：ljy）](LJY-GUIDE.md)列出从选题新写、凭材料组稿、润色初稿和只做检查的用法，并说明本次对标题观点、段落承接、作者声音和原始图像或视频选用的调整。
+
 ## v3.1.1 的变化
 
 - 新增可选[实验报告模块](skills/chinese-expression/references/实验报告.md)，沿用本地已有内容，按“实验目的—实验对象—实验方法—实验数据—实验结论”组织；用户另有明确格式时按其要求调整。
