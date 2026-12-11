@@ -1,0 +1,4 @@
+interface:
+  display_name: "LEE的skill · 语言表达"
+  short_description: "从主题起草到素材成文、改稿与检查，保留原意、证据边界和作者声音"
+  default_prompt: "使用 $lee-expression 完成这次写作或改稿，并检查组织、事实支撑与作者声音。"
