@@ -1,0 +1,126 @@
+{
+  "base_version": "3.1.1",
+  "extension_version": "1.2.0",
+  "files": [
+    {
+      "path": "skills/chinese-expression/agents/openai.yaml",
+      "sha256": "025cb3bd77cb05d6fa541d69bf4a76efb8cfb244a6e9a964c08fad6ed671d5e5",
+      "bytes": 330,
+      "check": "unchanged"
+    },
+    {
+      "path": "skills/chinese-expression/LICENSE",
+      "sha256": "5b0efb01ba2b328c2b71912b68de02867b2c0005b0865ddcea01acf311ddb563",
+      "bytes": 1072,
+      "check": "unchanged"
+    },
+    {
+      "path": "skills/chinese-expression/references/shared/交接协议.md",
+      "sha256": "7aa9d6efa17bcab9709a9883194650f14ea1871cc97608c9d75349873072e971",
+      "bytes": 5297,
+      "check": "unchanged"
+    },
+    {
+      "path": "skills/chinese-expression/references/shared/表达原则.md",
+      "sha256": "0fab0b6fca18878ad5df2cee13d0f8ed86fb6dc0b581a090cbde6c0b96481dc7",
+      "bytes": 4651,
+      "check": "unchanged"
+    },
+    {
+      "path": "skills/chinese-expression/references/严格校验模式.md",
+      "sha256": "7f3b227e2f0ed27178c36dd5ba3c566ce5cfc5a865c210fbd2eb88ff4535efe2",
+      "bytes": 3198,
+      "check": "unchanged"
+    },
+    {
+      "path": "skills/chinese-expression/references/内容编辑.md",
+      "sha256": "266779d1238b63d426d4f1fb0de0ff8e926acf05a030ff5d6fccd31eafa08c23",
+      "bytes": 1831,
+      "check": "unchanged"
+    },
+    {
+      "path": "skills/chinese-expression/references/准备.md",
+      "sha256": "d469b38f13313baf5f7add89856aed964f000bcf83395c13c5f09ef62967fe0d",
+      "bytes": 3194,
+      "check": "unchanged"
+    },
+    {
+      "path": "skills/chinese-expression/references/实验报告.md",
+      "sha256": "dda8f7926bddc3eab72563d049fd3bf549d0a0b19cd4ca8a7515521660e4caf3",
+      "bytes": 1846,
+      "check": "unchanged"
+    },
+    {
+      "path": "skills/chinese-expression/references/补充信息.md",
+      "sha256": "5abd7a686dbeecf2dbb86d50c19eba93cab8ccdc5e43212bb1792fe54b1b57fa",
+      "bytes": 1342,
+      "check": "unchanged"
+    },
+    {
+      "path": "skills/chinese-expression/references/追问与修改.md",
+      "sha256": "1977e06a8207c14e3d8b23ef07021fe01330a00b0fc11a8b34abbd5ee88aeae7",
+      "bytes": 7109,
+      "check": "unchanged"
+    },
+    {
+      "path": "skills/chinese-expression/references/风格调整.md",
+      "sha256": "1b826a3a24ff7b2382651d95a5847236524a8efa87a4c6f8f381358c6a00e6c1",
+      "bytes": 1254,
+      "check": "unchanged"
+    },
+    {
+      "path": "skills/chinese-expression/SKILL.md",
+      "sha256": "130aa21dad54749c87a4ae3d346132f7358a07e0dcded63f785244ebc3b4785a",
+      "bytes": 6156,
+      "check": "prefix"
+    },
+    {
+      "path": "skills/chinese-expression-review/agents/openai.yaml",
+      "sha256": "05e07093c1f5a6489d5ecc419116e8eeb0d6135e5f14f43a440566724c6c2ebf",
+      "bytes": 382,
+      "check": "unchanged"
+    },
+    {
+      "path": "skills/chinese-expression-review/LICENSE",
+      "sha256": "5b0efb01ba2b328c2b71912b68de02867b2c0005b0865ddcea01acf311ddb563",
+      "bytes": 1072,
+      "check": "unchanged"
+    },
+    {
+      "path": "skills/chinese-expression-review/references/shared/交接协议.md",
+      "sha256": "7aa9d6efa17bcab9709a9883194650f14ea1871cc97608c9d75349873072e971",
+      "bytes": 5297,
+      "check": "unchanged"
+    },
+    {
+      "path": "skills/chinese-expression-review/references/shared/表达原则.md",
+      "sha256": "0fab0b6fca18878ad5df2cee13d0f8ed86fb6dc0b581a090cbde6c0b96481dc7",
+      "bytes": 4651,
+      "check": "unchanged"
+    },
+    {
+      "path": "skills/chinese-expression-review/references/修改后复验.md",
+      "sha256": "c2631442acfd8a2865b1ebf473aae4a9a3090a08fc6d638e8e01ba15dc4e6dfa",
+      "bytes": 2310,
+      "check": "unchanged"
+    },
+    {
+      "path": "skills/chinese-expression-review/references/支撑验收.md",
+      "sha256": "5fbf7adce4e7280bb58dbc7955d250994c6b3e900fe62f604714bb87c5592c74",
+      "bytes": 2994,
+      "check": "unchanged"
+    },
+    {
+      "path": "skills/chinese-expression-review/references/组织验收.md",
+      "sha256": "bd482f46aba3a42e2ba8aaaf61658998e8035dea3100ba22420d89d01cb9d609",
+      "bytes": 2200,
+      "check": "unchanged"
+    },
+    {
+      "path": "skills/chinese-expression-review/SKILL.md",
+      "sha256": "ae3cb3a9f55e6e572062b3b04b4beda5e473da695cdc2b7be74fa67a3ba5af48",
+      "bytes": 4580,
+      "check": "unchanged"
+    }
+  ]
+}
