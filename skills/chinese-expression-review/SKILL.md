@@ -1,7 +1,7 @@
 ---
 name: chinese-expression-review
 metadata:
-  version: "3.1.1"
+  version: "4.0.0"
 description: "检查已有中文稿件的组织、逐句支撑、推理、依据、忠实性及修改影响，报告实际问题并复验。仅检查请求默认由当前 agent 直接完成；用户明确启用严格校验模式后，也供主 agent 委派的验收角色使用。只读写作产物，不负责起草、润色或修改正文。"
 ---
 
@@ -26,6 +26,8 @@ description: "检查已有中文稿件的组织、逐句支撑、推理、依据
 ## 按类型检查
 
 用户要求按实验报告规范检查，或交接指定已选用该模块时，加读[实验报告](../chinese-expression/references/实验报告.md)，应用本轮相关检查要求，继续保持只读职责。
+
+用户要求按特定文体、图文素材或作者档案检查，或交接中已选用相应方法时，按范围读取[材料组稿与文体](../chinese-expression/references/材料组稿与文体.md)、[文章素材](../chinese-expression/references/文章素材.md)或[作者样文与风格档案](../chinese-expression/references/作者样文与风格档案.md)的适用条目。
 
 | 本轮类型 | 本轮读取 | 结果范围 |
 | --- | --- | --- |

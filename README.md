@@ -8,42 +8,36 @@
 
 技能主体、规则和使用提示均为中文。写作入口继续使用 `chinese-expression`，检查入口为 `chinese-expression-review`，两者配套安装。
 
-**v3.1.1** 已通过灰度测试，现可从主分支 `main` 获取。两个 skill 的 `metadata.version` 均为 `3.1.1`。详见[更新记录](CHANGELOG.md)。
+本目录是 **v4.0.0** 待灰度版本。两个 skill 的 `metadata.version` 均为 `4.0.0`。上一正式版本为 v3.1.1。[更新记录](CHANGELOG.md)
 
-[写作入口](skills/chinese-expression/SKILL.md) · [验收入口](skills/chinese-expression-review/SKILL.md) · [使用反馈指南](GRAY_TEST.md) · [v2.0.0 回退包](https://github.com/IAIE-PhysicalAI/expression_skill/releases/tag/v2.0.0) · [反馈问题](https://github.com/IAIE-PhysicalAI/expression_skill/issues)
+[写作入口](skills/chinese-expression/SKILL.md) · [验收入口](skills/chinese-expression-review/SKILL.md) · [灰度反馈指南](GRAY_TEST.md) · [v3.1.1 源包](https://github.com/IAIE-PhysicalAI/expression_skill/archive/f64f6b215204535ad4190c7445a9d11a3c9d557d.zip) · [反馈问题](https://github.com/IAIE-PhysicalAI/expression_skill/issues)
 
-## v3.1.1 的变化
+## v4.0.0 的变化
 
-- 新增可选[实验报告模块](skills/chinese-expression/references/实验报告.md)，沿用本地已有内容，按“实验目的—实验对象—实验方法—实验数据—实验结论”组织；用户另有明确格式时按其要求调整。
-- 请求撰写、改写实验报告或明确选择该组织方式时，在准备或接续编辑前加载，贯穿大纲、正文及相关验收；仅讨论实验内容时不自动加载。
-- 强调样本计数单位、实际操作、指标含义、计算方式和结论边界。模块只补充表达要求，不额外要求开展实验、补做分析或增加写作轮次。
+- 在现有准备、编辑、验收和风格阶段补充标题、承接、证据取舍、原文保护与改后对照的方法。
+- 新增三份按需参考：[文章素材](skills/chinese-expression/references/文章素材.md)、[材料组稿与文体](skills/chinese-expression/references/材料组稿与文体.md)和[作者样文与风格档案](skills/chinese-expression/references/作者样文与风格档案.md)。实验报告仍按任务需要读取。
+- 共同拟纲与分节指定内容按实际需要收集，沿用同一工作稿、大纲与有效用户需求。
 
-沿用 v3.1.0 的默认单 agent、严格校验明确触发，以及辅助概念解释与用词一致性规则。验收入口通过已选模块及其文件位置接收要求。
+默认由同一个 agent 写作、检查和复验；用户明确启用严格校验模式时，验收方通过交接收到已选参考与有效要求。
 
-保留原有阶段、同一工作稿、大纲与有效用户需求、事实边界和作者声音。现有示例保留其原始版本与实际结果。
-
-## 安装 v3.1.1
+## 安装 v4.0.0
 
 ### 获取并打包源包
 
-从主分支 `main` 获取新版。打包需要 Python 3.9 或以上，脚本只使用标准库；输出必须是源包之外的新目录，已有输出不会被覆盖。
+在 v4.0.0 源码目录执行以下命令。打包需要 Python 3.9 或以上，脚本只使用标准库；输出必须是源包之外的新目录，已有输出不会被覆盖。已有 v4.0.0 安装 ZIP 时可直接解压，按手动方式安装。
 
 ```bash
-git clone --branch main --single-branch https://github.com/IAIE-PhysicalAI/expression_skill.git expression-skill-v3
-git -C expression-skill-v3 rev-parse HEAD
-python3 expression-skill-v3/scripts/package_skills.py --output ./expression-skill-v3-install
+python3 scripts/package_skills.py --output ../expression-skill-v4-install
 ```
-
-也可下载源包 ZIP，解压后按上述方式打包。[下载主分支源包](https://github.com/IAIE-PhysicalAI/expression_skill/archive/refs/heads/main.zip)
 
 源包中的两个入口引用包根目录的共享规则，不能直接把单个源 skill 文件夹拷入技能目录。打包后得到两个配套目录，共享规则已分别放入各自的 `references/shared/`，检查方法的引用保留在两个同级目录之间。请配套安装。
 
 ### 使用 skills CLI 安装打包结果
 
-需要能够运行 `npx` 的 Node.js 环境。在希望使用技能的项目目录中，将打包结果的路径传给安装工具：
+需要能够运行 `npx` 的 Node.js 环境。在希望使用技能的项目目录中运行以下命令，把示例路径换成打包结果的实际路径。
 
 ```bash
-npx skills add ./expression-skill-v3-install --skill chinese-expression chinese-expression-review --agent codex
+npx skills add /path/to/expression-skill-v4-install --skill chinese-expression chinese-expression-review --agent codex
 ```
 
 如需跨项目使用，在命令末尾添加 `--global`。安装位置由安装工具和目标 agent 决定。
@@ -51,14 +45,14 @@ npx skills add ./expression-skill-v3-install --skill chinese-expression chinese-
 安装前可以只查看仓库中可用的技能：
 
 ```bash
-npx skills add ./expression-skill-v3-install --list
+npx skills add /path/to/expression-skill-v4-install --list
 ```
 
 ### 手动安装与回退
 
-将打包结果中的 `chinese-expression/` 和 `chinese-expression-review/` 两个完整目录放在目标 agent 技能目录的同一层级，保留各自的 `SKILL.md`、`references/`、`agents/` 和 `LICENSE`。两个入口的 `metadata.version` 应均为 `3.1.1`。
+将打包结果中的 `chinese-expression/` 和 `chinese-expression-review/` 两个完整目录放在目标 agent 技能目录的同一层级。两个入口的 `metadata.version` 应均为 `4.0.0`。
 
-升级前备份定制内容，再整目录替换，避免遗留旧版混合验收文件。回退使用 [v2.0.0 正式包](https://github.com/IAIE-PhysicalAI/expression_skill/releases/tag/v2.0.0)，并移出 v3.1.1 专属的验收 skill，避免混用。备份保存在技能扫描目录之外。
+升级前将定制内容备份到技能扫描目录之外，再整目录配套替换。回退时用 3.1.1 安装包替换两个目录，也可从上一版源码重新打包。[v3.1.1 源包](https://github.com/IAIE-PhysicalAI/expression_skill/archive/f64f6b215204535ad4190c7445a9d11a3c9d557d.zip)
 
 ## 使用
 
@@ -106,7 +100,7 @@ npx skills add ./expression-skill-v3-install --list
 语言直接、具体，关键概念要解释，厂商声明与独立测评结论要区分。
 ```
 
-提供原稿、目标读者、核心想法、材料边界和风格参考，有助于 agent 判断重点与详略。
+只有选题也可以请求新写。需要配素材时可直接说明，例如“引用项目原图与原始录屏，并标注片段”。也可明确要求纯文字，或在成稿前共同确定大纲和各节是否加入指定材料。
 
 ### 追问与局部改写
 
@@ -117,6 +111,8 @@ npx skills add ./expression-skill-v3-install --list
 ```
 
 只要求讨论或检查时，技能交付分析；明确要求修改时才接续编辑。局部改写使用原有大纲，在相关条目落实结构与重点变化，将当前有效的用户需求保存在文件末尾。
+
+只检查可直接指定验收入口，例如“用 `$chinese-expression-review` 检查哪些结论超出了材料，标出位置和依据”。单独建档可请求“用 `$chinese-expression` 从这组样文归纳我的语言、结构和判断习惯，每条标注出处、例外和适用文体”。
 
 ### 实验报告
 
@@ -199,7 +195,8 @@ expression_skill/
 └── skills/
     ├── chinese-expression/
     │   ├── SKILL.md            写作与检查入口
-    │   ├── references/         各阶段方法、严格校验模式、实验报告可选模块
+    │   ├── references/         各阶段方法、严格校验模式和按需参考
+    │   ├── THIRD_PARTY_NOTICES.md
     │   └── agents/openai.yaml
     └── chinese-expression-review/
         ├── SKILL.md            提问与验收入口
@@ -209,7 +206,7 @@ expression_skill/
 
 角色职责以各自入口为准，共同标准和交接以 `shared/` 为准。更新记录见 [CHANGELOG](CHANGELOG.md)；正式历史包见 [Releases](https://github.com/IAIE-PhysicalAI/expression_skill/releases)。
 
-升级时先获取 `main` 的最新提交，再打包到新的源包外目录，核对两个 skill 的版本后配套安装。直接从仓库源目录安装或只更新写作入口会丢失共享规则或造成角色版本混用。
+升级时获取目标版本，打包到新的源包外目录，核对两个 skill 的版本后配套安装。
 
 ## 反馈与改进
 
@@ -221,4 +218,4 @@ expression_skill/
 
 ## 许可证
 
-本项目采用 [MIT 许可证](LICENSE)，允许修改、再分发和商业使用，需保留版权与许可声明。
+本项目采用 MIT 许可证，允许修改、再分发和商业使用，需保留版权与许可声明。[许可证](LICENSE) · [贡献来源与许可](skills/chinese-expression/THIRD_PARTY_NOTICES.md)
