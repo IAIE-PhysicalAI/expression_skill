@@ -8,9 +8,9 @@
 
 技能主体、规则和使用提示均为中文。写作入口继续使用 `chinese-expression`，检查入口为 `chinese-expression-review`，两者配套安装。
 
-当前测试分支为 **`gray/v3.1.1`**，两个 skill 的 `metadata.version` 均为 `3.1.1`。`main` 和正式 Release 仍为 **v2.0.0**，详见[更新记录](CHANGELOG.md)。
+**v3.1.1** 已通过灰度测试，现可从主分支 `main` 获取。两个 skill 的 `metadata.version` 均为 `3.1.1`。详见[更新记录](CHANGELOG.md)。
 
-[写作入口](skills/chinese-expression/SKILL.md) · [验收入口](skills/chinese-expression-review/SKILL.md) · [灰度测试与反馈指南](GRAY_TEST.md) · [v2.0.0 正式包](https://github.com/IAIE-PhysicalAI/expression_skill/releases/tag/v2.0.0) · [反馈问题](https://github.com/IAIE-PhysicalAI/expression_skill/issues)
+[写作入口](skills/chinese-expression/SKILL.md) · [验收入口](skills/chinese-expression-review/SKILL.md) · [使用反馈指南](GRAY_TEST.md) · [v2.0.0 回退包](https://github.com/IAIE-PhysicalAI/expression_skill/releases/tag/v2.0.0) · [反馈问题](https://github.com/IAIE-PhysicalAI/expression_skill/issues)
 
 ## v3.1.1 的变化
 
@@ -20,19 +20,21 @@
 
 沿用 v3.1.0 的默认单 agent、严格校验明确触发，以及辅助概念解释与用词一致性规则。验收入口通过已选模块及其文件位置接收要求。
 
-保留原有阶段、同一工作稿、大纲与有效用户需求、事实边界和作者声音。v3.1.1 已完成格式、引用和打包检查，尚未完成系统性的真实任务灰度或对照实验。现有示例保留其原始版本与实际结果。
+保留原有阶段、同一工作稿、大纲与有效用户需求、事实边界和作者声音。现有示例保留其原始版本与实际结果。
 
-## 安装灰度版
+## 安装 v3.1.1
 
 ### 获取并打包源包
 
-从 `gray/v3.1.1` 测试分支获取新版。打包需要 Python 3.9 或以上，脚本只使用标准库；输出必须是源包之外的新目录，已有输出不会被覆盖。
+从主分支 `main` 获取新版。打包需要 Python 3.9 或以上，脚本只使用标准库；输出必须是源包之外的新目录，已有输出不会被覆盖。
 
 ```bash
-git clone --branch gray/v3.1.1 --single-branch https://github.com/IAIE-PhysicalAI/expression_skill.git expression-skill-v3
+git clone --branch main --single-branch https://github.com/IAIE-PhysicalAI/expression_skill.git expression-skill-v3
 git -C expression-skill-v3 rev-parse HEAD
 python3 expression-skill-v3/scripts/package_skills.py --output ./expression-skill-v3-install
 ```
+
+也可下载源包 ZIP，解压后按上述方式打包。[下载主分支源包](https://github.com/IAIE-PhysicalAI/expression_skill/archive/refs/heads/main.zip)
 
 源包中的两个入口引用包根目录的共享规则，不能直接把单个源 skill 文件夹拷入技能目录。打包后得到两个配套目录，共享规则已分别放入各自的 `references/shared/`，检查方法的引用保留在两个同级目录之间。请配套安装。
 
@@ -57,8 +59,6 @@ npx skills add ./expression-skill-v3-install --list
 将打包结果中的 `chinese-expression/` 和 `chinese-expression-review/` 两个完整目录放在目标 agent 技能目录的同一层级，保留各自的 `SKILL.md`、`references/`、`agents/` 和 `LICENSE`。两个入口的 `metadata.version` 应均为 `3.1.1`。
 
 升级前备份定制内容，再整目录替换，避免遗留旧版混合验收文件。回退使用 [v2.0.0 正式包](https://github.com/IAIE-PhysicalAI/expression_skill/releases/tag/v2.0.0)，并移出 v3.1.1 专属的验收 skill，避免混用。备份保存在技能扫描目录之外。
-
-当前灰度没有 v3.1.1 正式 Release，`releases/latest` 仍提供 v2.0.0。也可在测试分支页面下载源包 ZIP，再按上述方式打包；不要将默认主分支下载误认为本灰度版。默认流程使用当前 agent 的文件与任务所需工具，仅严格校验模式需要子 agent 调度能力。
 
 ## 使用
 
@@ -209,13 +209,13 @@ expression_skill/
 
 角色职责以各自入口为准，共同标准和交接以 `shared/` 为准。更新记录见 [CHANGELOG](CHANGELOG.md)；正式历史包见 [Releases](https://github.com/IAIE-PhysicalAI/expression_skill/releases)。
 
-灰度更新先获取此分支的新提交，再打包到新的源包外目录，验证两个角色的版本后配套升级。直接从仓库源目录安装或只更新写作入口会丢失共享规则或造成角色版本混用。
+升级时先获取 `main` 的最新提交，再打包到新的源包外目录，核对两个 skill 的版本后配套安装。直接从仓库源目录安装或只更新写作入口会丢失共享规则或造成角色版本混用。
 
 ## 反馈与改进
 
 欢迎通过 [Issues](https://github.com/IAIE-PhysicalAI/expression_skill/issues) 提交实际使用中遇到的问题。建议附上技能版本、使用的 agent、脱敏后的输入与输出，以及期望改善的具体地方。
 
-v3.1.1 当前仅在 `gray/v3.1.1` 测试分支试用。请按[灰度测试与反馈指南](GRAY_TEST.md)记录技能版本、执行模式、提交号、任务与实际操作，重点反馈是否误触发子 agent、概念是否突现或混用、修复是否真正复验，以及是否保留原意和证据边界。
+请记录技能版本、执行模式、提交号、任务与实际操作。重点反馈是否误触发子 agent、概念是否突现或混用、修复后是否复验，以及是否保留原意和证据边界。[使用反馈指南](GRAY_TEST.md)
 
 规则调整优先解决可复现的问题，并保持流程清楚、篇幅适当。
 
