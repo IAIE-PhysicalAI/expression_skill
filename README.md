@@ -8,7 +8,7 @@
 
 技能主体、规则和使用提示均为中文。写作入口继续使用 `chinese-expression`，检查入口为 `chinese-expression-review`，两者配套安装。
 
-本目录是 **v4.0.0** 待灰度版本。两个 skill 的 `metadata.version` 均为 `4.0.0`。上一正式版本为 v3.1.1。[更新记录](CHANGELOG.md)
+**v4.0.0** 在 `gray/v4.0.0` 分支灰度开放。两个 skill 的 `metadata.version` 均为 `4.0.0`。当前正式版本为 v3.1.1。[更新记录](CHANGELOG.md)
 
 [写作入口](skills/chinese-expression/SKILL.md) · [验收入口](skills/chinese-expression-review/SKILL.md) · [灰度反馈指南](GRAY_TEST.md) · [v3.1.1 源包](https://github.com/IAIE-PhysicalAI/expression_skill/archive/f64f6b215204535ad4190c7445a9d11a3c9d557d.zip) · [反馈问题](https://github.com/IAIE-PhysicalAI/expression_skill/issues)
 
@@ -24,10 +24,11 @@
 
 ### 获取并打包源包
 
-在 v4.0.0 源码目录执行以下命令。打包需要 Python 3.9 或以上，脚本只使用标准库；输出必须是源包之外的新目录，已有输出不会被覆盖。已有 v4.0.0 安装 ZIP 时可直接解压，按手动方式安装。
+从 `gray/v4.0.0` 获取源码并打包。打包需要 Python 3.9 或以上，输出必须是源包之外的新目录。已有 v4.0.0 安装 ZIP 时可直接解压，按手动方式安装。
 
 ```bash
-python3 scripts/package_skills.py --output ../expression-skill-v4-install
+git clone --branch gray/v4.0.0 --single-branch https://github.com/IAIE-PhysicalAI/expression_skill.git expression-skill-v4
+python3 expression-skill-v4/scripts/package_skills.py --output ./expression-skill-v4-install
 ```
 
 源包中的两个入口引用包根目录的共享规则，不能直接把单个源 skill 文件夹拷入技能目录。打包后得到两个配套目录，共享规则已分别放入各自的 `references/shared/`，检查方法的引用保留在两个同级目录之间。请配套安装。
