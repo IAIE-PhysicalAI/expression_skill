@@ -27,9 +27,9 @@ description: "检查已有中文稿件的组织、逐句支撑、推理、依据
 
 普通自检和严格校验使用下表的同一套方法。受派发时，按本轮范围独立检查当前稿件，并应用交接中所列参考的相关条目。
 
-用户要求按实验报告规范检查，或交接指定已选用该模块时，加读[实验报告](../chinese-expression/references/实验报告.md)，应用本轮相关检查要求，继续保持只读职责。
+用户要求按实验报告规范检查，或交接指定已选用该模块时，加读[实验报告](../chinese-expression/references/文体/实验报告.md)的适用条目。
 
-用户要求按特定文体、图文或音视频素材、作者档案检查，或交接中已选用相应方法时，按范围读取[材料组稿与文体](../chinese-expression/references/材料组稿与文体.md)、[文章素材](../chinese-expression/references/文章素材.md)或[作者样文与风格档案](../chinese-expression/references/作者样文与风格档案.md)的适用条目。
+用户要求按其他文体、样文、档案或素材检查，或交接中已选用相应参考时，按本轮范围使用[文体与样文](../chinese-expression/references/文体与样文.md)或[文章素材](../chinese-expression/references/文章素材.md)的对应条目，核对提交的稿件和有效要求。
 
 | 本轮类型 | 本轮读取 | 结果范围 |
 | --- | --- | --- |
