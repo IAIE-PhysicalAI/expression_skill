@@ -8,9 +8,17 @@
 
 技能主体、规则和使用提示均为中文。写作入口继续使用 `chinese-expression`，检查入口为 `chinese-expression-review`，两者配套安装。
 
-**v4.0.1** 在 `gray/v4.0.1` 分支灰度开放。两个 skill 的 `metadata.version` 均为 `4.0.1`。当前正式版本为 v3.1.1。[更新记录](CHANGELOG.md)
+**本分支 `4.0.1test` 试用主动拟纲。** 两个 skill 沿用 `4.0.1` 版本号，试用时请记录分支和提交号。[交互规则](skills/chinese-expression/references/准备/交互式拟纲.md) · [更新记录](CHANGELOG.md)
 
 [写作入口](skills/chinese-expression/SKILL.md) · [验收入口](skills/chinese-expression-review/SKILL.md) · [灰度反馈指南](GRAY_TEST.md) · [v3.1.1 源包](https://github.com/IAIE-PhysicalAI/expression_skill/archive/f64f6b215204535ad4190c7445a9d11a3c9d557d.zip) · [反馈问题](https://github.com/IAIE-PhysicalAI/expression_skill/issues)
+
+## 试用主动拟纲
+
+直接说「用 `$chinese-expression` 给刚接触大模型 API 的工程师写一篇 Jev 判断模型介绍，纯文字」。助手会先展示编号简纲，让你调整重点、顺序和每节的内容。整篇润色时，助手会先列出原稿结构和建议改动，给你一次补充机会。
+
+可以选「按此写」，也可以一次写完多处修改，例如「先讲输入输出，工单分流那节换成退款审核，比较部分保留原表」。有可用提问工具时用选项和自由回答栏，其他环境直接在聊天里回复。缺少影响方向的信息时，助手会先澄清，后续遇到需要你决定的取舍才再问。
+
+想直接出稿就说「直接写，不用问我」。已经确认过的安排会沿用。局部修改和只读验收按指定范围处理。交互与严格校验可以独立使用。
 
 ## v4.0.1 的变化
 
@@ -23,7 +31,7 @@
 - 小标题交代本节的核心判断或具体内容。组织验收先从标题复述重点，再读正文核对范围和确定程度。
 - 优先搜集能直接说明问题的原始视频片段、原图、数据和图表。飞书使用原片播放器，其他支持视频的文档插入允许使用的裁剪片段。图注、表注和视频旁标明出处，完整来源可集中放在文末。
 - 《文体与样文》的读取条件写在对应阶段。准备阶段确定组织方式和表达预期，编辑与验收按本轮范围取用，第七步只调整表达。[文体与样文](skills/chinese-expression/references/准备/文体与样文/文体与样文.md) · [实验报告](skills/chinese-expression/references/准备/文体与样文/实验报告.md)
-- 共同拟纲与分节指定内容按实际需要收集，沿用同一工作稿、大纲与有效用户需求。
+- 沿用同一工作稿和大纲，按最新有效要求落实各节内容。
 
 普通自检和严格校验使用同一套验收标准。严格校验的验收方通过交接取得适用的参考、原始依据和有效要求。
 
@@ -31,10 +39,10 @@
 
 ### 获取并打包源包
 
-从 `gray/v4.0.1` 获取源码并打包。打包需要 Python 3.9 或以上，输出必须是源包之外的新目录。已有 v4.0.1 安装 ZIP 时可直接解压，按手动方式安装。
+从 `4.0.1test` 获取源码并打包。打包需要 Python 3.9 或以上，输出必须是源包之外的新目录。已有本分支安装 ZIP 时可直接解压，按手动方式安装。
 
 ```bash
-git clone --branch gray/v4.0.1 --single-branch https://github.com/IAIE-PhysicalAI/expression_skill.git expression-skill-v4.0.1
+git clone --branch 4.0.1test --single-branch https://github.com/LTLXltlx/expression_skill.git expression-skill-v4.0.1
 python3 expression-skill-v4.0.1/scripts/package_skills.py --output ./expression-skill-v4.0.1-install
 ```
 
