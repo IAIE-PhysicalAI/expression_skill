@@ -74,7 +74,7 @@ def prepare_bundle(destination: Path) -> None:
                     if target is None or not target.is_relative_to(shared.resolve()):
                         return match.group(0)
                     local_copy = packaged_shared / target.relative_to(shared.resolve())
-                    reference = os.path.relpath(local_copy, packaged.parent)
+                    reference = Path(os.path.relpath(local_copy, packaged.parent)).as_posix()
                     suffix = match["target"].partition("#")[2]
                     if suffix:
                         reference += "#" + suffix

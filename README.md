@@ -8,7 +8,7 @@
 
 技能主体、规则和使用提示均为中文。写作入口继续使用 `chinese-expression`，检查入口为 `chinese-expression-review`，两者配套安装。
 
-当前测试分支为 **`gray/v3.1.1`**，两个 skill 的 `metadata.version` 均为 `3.1.1`。`main` 和正式 Release 仍为 **v2.0.0**，详见[更新记录](CHANGELOG.md)。
+本分支维护 **4.0.5-local**，写作与验收入口配套更新。详见[更新记录](CHANGELOG.md)。
 
 [写作入口](skills/chinese-expression/SKILL.md) · [验收入口](skills/chinese-expression-review/SKILL.md) · [灰度测试与反馈指南](GRAY_TEST.md) · [v2.0.0 正式包](https://github.com/IAIE-PhysicalAI/expression_skill/releases/tag/v2.0.0) · [反馈问题](https://github.com/IAIE-PhysicalAI/expression_skill/issues)
 
@@ -16,26 +16,19 @@
 
 [使用指南与改进记录（修改者：ljy）](LJY-GUIDE.md)列出从选题新写、凭材料组稿、润色初稿和只做检查的用法，并说明本次对标题观点、段落承接、作者声音和原始图像或视频选用的调整。
 
-## v3.1.1 的变化
+## 4.0.5-local 的变化
 
-- 新增可选[实验报告模块](skills/chinese-expression/references/实验报告.md)，沿用本地已有内容，按“实验目的—实验对象—实验方法—实验数据—实验结论”组织；用户另有明确格式时按其要求调整。
-- 请求撰写、改写实验报告或明确选择该组织方式时，在准备或接续编辑前加载，贯穿大纲、正文及相关验收；仅讨论实验内容时不自动加载。
-- 强调样本计数单位、实际操作、指标含义、计算方式和结论边界。模块只补充表达要求，不额外要求开展实验、补做分析或增加写作轮次。
-
-沿用 v3.1.0 的默认单 agent、严格校验明确触发，以及辅助概念解释与用词一致性规则。验收入口通过已选模块及其文件位置接收要求。
-
-保留原有阶段、同一工作稿、大纲与有效用户需求、事实边界和作者声音。v3.1.1 已完成格式、引用和打包检查，尚未完成系统性的真实任务灰度或对照实验。现有示例保留其原始版本与实际结果。
+准备和编辑时按需查阅[八类素材指南](skills/chinese-expression/references/信息与素材搜集/素材检索/素材检索.md)。结合正文安排[图文表达](skills/chinese-expression/references/内容编辑/图文表达/图文编排.md)，交付前检查成品。使用飞书时可参考[客户端导入与视频插入](skills/chinese-expression/references/交付/飞书交付.md)。
 
 ## 安装灰度版
 
 ### 获取并打包源包
 
-从 `gray/v3.1.1` 测试分支获取新版。打包需要 Python 3.9 或以上，脚本只使用标准库；输出必须是源包之外的新目录，已有输出不会被覆盖。
+在包含本次更新的仓库根目录执行。使用 Python 3.9 或以上，将两个技能打包到仓库之外的新目录。
 
 ```bash
-git clone --branch gray/v3.1.1 --single-branch https://github.com/IAIE-PhysicalAI/expression_skill.git expression-skill-v3
-git -C expression-skill-v3 rev-parse HEAD
-python3 expression-skill-v3/scripts/package_skills.py --output ./expression-skill-v3-install
+git rev-parse HEAD
+python3 scripts/package_skills.py --output ../expression-skill-v4-install
 ```
 
 源包中的两个入口引用包根目录的共享规则，不能直接把单个源 skill 文件夹拷入技能目录。打包后得到两个配套目录，共享规则已分别放入各自的 `references/shared/`，检查方法的引用保留在两个同级目录之间。请配套安装。
@@ -45,7 +38,7 @@ python3 expression-skill-v3/scripts/package_skills.py --output ./expression-skil
 需要能够运行 `npx` 的 Node.js 环境。在希望使用技能的项目目录中，将打包结果的路径传给安装工具：
 
 ```bash
-npx skills add ./expression-skill-v3-install --skill chinese-expression chinese-expression-review --agent codex
+npx skills add ../expression-skill-v4-install --skill chinese-expression chinese-expression-review --agent codex
 ```
 
 如需跨项目使用，在命令末尾添加 `--global`。安装位置由安装工具和目标 agent 决定。
@@ -53,16 +46,14 @@ npx skills add ./expression-skill-v3-install --skill chinese-expression chinese-
 安装前可以只查看仓库中可用的技能：
 
 ```bash
-npx skills add ./expression-skill-v3-install --list
+npx skills add ../expression-skill-v4-install --list
 ```
 
 ### 手动安装与回退
 
-将打包结果中的 `chinese-expression/` 和 `chinese-expression-review/` 两个完整目录放在目标 agent 技能目录的同一层级，保留各自的 `SKILL.md`、`references/`、`agents/` 和 `LICENSE`。两个入口的 `metadata.version` 应均为 `3.1.1`。
+将打包结果中的 `chinese-expression/` 和 `chinese-expression-review/` 两个完整目录放在目标 agent 技能目录的同一层级，保留各自的 `SKILL.md`、`references/`、`agents/` 和 `LICENSE`。两个入口的 `metadata.version` 应均为 `4.0.5-local`。
 
-升级前备份定制内容，再整目录替换，避免遗留旧版混合验收文件。回退使用 [v2.0.0 正式包](https://github.com/IAIE-PhysicalAI/expression_skill/releases/tag/v2.0.0)，并移出 v3.1.1 专属的验收 skill，避免混用。备份保存在技能扫描目录之外。
-
-当前灰度没有 v3.1.1 正式 Release，`releases/latest` 仍提供 v2.0.0。也可在测试分支页面下载源包 ZIP，再按上述方式打包；不要将默认主分支下载误认为本灰度版。默认流程使用当前 agent 的文件与任务所需工具，仅严格校验模式需要子 agent 调度能力。
+升级前备份定制内容，成对替换两个目录。回退时一起恢复备份。
 
 ## 使用
 
@@ -144,26 +135,15 @@ npx skills add ./expression-skill-v3-install --list
 
 ## 工作流程
 
-七个步骤保持原有阶段边界，默认由当前 agent 顺序执行；严格校验模式才将检查交给提问子 agent：
+准备 → 内容编辑 → 内容验收 → 按需调整风格 → 交付。
 
-| 阶段 | 默认执行者／严格模式执行者 | 需要完成的工作 |
-| --- | --- | --- |
-| 准备：第一至三步 | 当前 agent／主 agent | 理解核心问题和材料，保存重点、段落作用和展开关系；文件末尾单列用户需求 |
-| 补充信息：第四步 | 当前 agent／主 agent | 按重点补充和核实材料，记录依据、出处、条件和缺口 |
-| 内容编辑：第五步 | 当前 agent／主 agent | 选择、解释和组织信息，写回同一份正文及必要大纲调整 |
-| 组织验收：第六步前半 | 当前 agent／提问子 agent | 从实际正文判断主线、层级、重点与段落作用，再对照必要大纲 |
-| 支撑验收：第六步后半 | 当前 agent／同一个提问子 agent | 逐句检查信息、推理、依据、忠实性与必要限定 |
-| 个性化风格：第七步 | 当前 agent／主 agent | 按作者声音调整表达，保存后按当前模式复验 |
-
-大纲明确标题关系、重点想说明的判断或问题，以及段落或段落组的作用。背景和过渡交代服务对象，不必各自提出观点，也不预先固定所有自然段。用户需求单列在文件末尾，只维护当前有效要求；后续局部改写在原纲要中修改相关部分。
-
-每轮修改针对具体问题。依据不足就补充材料，影响理解的信息孤立就补足解释与关联，句间推理不成立就重新组织。已符合要求的内容保留，不为增加轮次而强行修改。
+检索可随时补充证据。先验收组织，再验收支撑。修改后按影响范围复验，交付时检查实际呈现。
 
 进入相应阶段才读取对应文件。全程[表达原则](shared/表达原则.md)与[交接协议](shared/交接协议.md)共同维护；[修改后复验](skills/chinese-expression-review/references/修改后复验.md)检查原问题及关联影响。默认由当前 agent 回读确认后关闭问题；严格校验模式由提问方确认，写作方不能以完成声明代替复验。
 
 任务目标用于理解文章方向，不转成固定观点、切入点、必写内容或评分表。验收仍采用技能已有的组织、解释、逻辑、支撑、事实与原意等判断条目，允许不同但成立的表达方案。
 
-第六步也检查“不是……而是……”“并非……”等正反表达：保留理解所必需的区分与证据边界，将可直接表达的观点改为正面陈述，处理重复防备与虚设反方。此项随逐句验收执行，不设句式数量阈值。
+支撑验收也检查“不是……而是……”“并非……”等正反表达：保留理解所必需的区分与证据边界，将可直接表达的观点改为正面陈述，处理重复防备与虚设反方。此项随逐句验收执行，不设句式数量阈值。
 
 ## 中文表达规则
 
@@ -207,7 +187,7 @@ expression_skill/
     │   └── agents/openai.yaml
     └── chinese-expression-review/
         ├── SKILL.md            提问与验收入口
-        ├── references/         组织、支撑、修改后复验
+        ├── references/         组织、支撑、呈现检查、修改后复验
         └── agents/openai.yaml
 ```
 
@@ -219,7 +199,7 @@ expression_skill/
 
 欢迎通过 [Issues](https://github.com/IAIE-PhysicalAI/expression_skill/issues) 提交实际使用中遇到的问题。建议附上技能版本、使用的 agent、脱敏后的输入与输出，以及期望改善的具体地方。
 
-v3.1.1 当前仅在 `gray/v3.1.1` 测试分支试用。请按[灰度测试与反馈指南](GRAY_TEST.md)记录技能版本、执行模式、提交号、任务与实际操作，重点反馈是否误触发子 agent、概念是否突现或混用、修复是否真正复验，以及是否保留原意和证据边界。
+请按[灰度测试与反馈指南](GRAY_TEST.md)记录技能版本、执行模式、提交号、任务与实际操作，重点反馈是否误触发子 agent、概念是否突现或混用、修复是否真正复验，以及是否保留原意和证据边界。
 
 规则调整优先解决可复现的问题，并保持流程清楚、篇幅适当。
 

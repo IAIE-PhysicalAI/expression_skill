@@ -1,6 +1,6 @@
 # 中文表达 skill 使用指南与改进记录
 
-修改者：ljy · 灰度分支 `gray/v3.1.1` · 2026 年 12 月 10 日
+修改者：ljy · `liu_jinyu` · 4.0.5-local · [本次更新](CHANGELOG.md)
 
 日常写作、润色和修改用 `chinese-expression`。已有文章只想听诊断时，可以直接用 `chinese-expression-review`。只给选题就能开始写新文章，润色才需要初稿。
 
@@ -39,4 +39,4 @@
 
 ## 在仓库中查看对应规则
 
-[写作入口](skills/chinese-expression/SKILL.md) · [检查入口](skills/chinese-expression-review/SKILL.md) · [素材选用](skills/chinese-expression/references/文章素材) · [组织验收](skills/chinese-expression-review/references/组织验收.md)
+[写作入口](skills/chinese-expression/SKILL.md) · [检查入口](skills/chinese-expression-review/SKILL.md) · [素材选用](skills/chinese-expression/references/内容编辑/图文表达/文章素材.md) · [组织验收](skills/chinese-expression-review/references/组织验收.md)
