@@ -29,7 +29,7 @@
 
 参考文件按阶段分目录。写作端在准备、补充信息、内容编辑和交付阶段分别选读[图文编排](skills/chinese-expression/references/准备/图文编排/图文编排.md)、[素材检索](skills/chinese-expression/references/补充信息/素材检索.md)、[图表绘制](skills/chinese-expression/references/内容编辑/图表绘制.md)和[载体专用交付指引](skills/chinese-expression/references/交付/交付.md)。图文联合验收按组织、支撑、呈现和复验分开放入各检查目录。
 
-[案例索引](skills/chinese-expression/references/准备/图文编排/案例/案例索引.md) 按操作教程、产品体验、技术原理、模型评测和数据比较组织。需要追查图文位置时再读 [69 条样本记录](skills/chinese-expression/references/准备/图文编排/案例/样本来源.md)。记录用于选材参考，引用事实仍需核对原始材料。
+[案例索引](examples/图文编排案例/案例索引.md) 按操作教程、产品体验、技术原理、模型评测和数据比较组织。需要追查图文位置时再读 [69 条样本记录](examples/图文编排案例/样本来源.md)。记录用于选材参考，引用事实仍需核对原始材料。
 
 按照 [README](README.md) 从包含本次改动的源码打包，同时更新两个 Skill。Windows 打包时共享规则链接统一使用正斜杠。飞书官方 Skill、CLI 与账号授权需另行配置，安装本包不会自动获得云端权限。
 
